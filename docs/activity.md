@@ -154,3 +154,48 @@ if (message != null) {
     // Utilizar el mensaje recibido
 }
 ```
+
+### Iniciar Activities para resultados
+
+Otra forma de intercambiar datos entre Activities es utilizando el método `startActivityForResult()`, que permite iniciar una Activity y recibir un resultado de vuelta. Esto es útil cuando se necesita obtener información de la Activity de destino antes de continuar con la ejecución de la Activity de origen.
+
+Veamos un ejemplo de cómo iniciar una Activity para obtener un resultado:
+
+```kotlin
+// En la Activity de origen
+val intent = Intent(this, SecondActivity::class.java)
+startActivityForResult(intent, REQUEST_CODE)
+```
+
+En este caso es importante que el REQUEST_CODE sea un valor entero único que identifique la solicitud. Cuando la Activity de destino finaliza, se puede devolver un resultado utilizando el método `setResult()` y luego llamar a `finish()` para cerrar la Activity.
+
+Veamos un ejemplo de cómo devolver un resultado desde la Activity de destino:
+
+```kotlin
+// En la Activity de destino
+val resultIntent = Intent()
+resultIntent.putExtra("RESULT_MESSAGE", "Resultado desde la segunda Activity")
+setResult(Activity.RESULT_OK, resultIntent)
+finish()
+```
+
+Como vemos, se crea un nuevo Intent para contener el resultado, se agregan los datos utilizando `putExtra()`, y luego se llama a `setResult()` con el código de resultado y el Intent. Finalmente, se llama a `finish()` para cerrar la Activity y regresar a la Activity de origen.
+
+El código de resultado puede ser `Activity.RESULT_OK` para indicar que la operación fue exitosa, o `Activity.RESULT_CANCELED` para indicar que la operación fue cancelada.
+
+Para recoger el resultado en la Activity de origen, se debe sobrescribir el método `onActivityResult()` y verificar el código de solicitud y el código de resultado. Si ambos son correctos, se pueden obtener los datos del Intent de resultado.
+
+Veamos un ejemplo de cómo recoger el resultado en la Activity de origen:
+
+```kotlin
+// En la Activity de origen
+override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    super.onActivityResult(requestCode, resultCode, data)
+    if (requestCode == REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+        val resultMessage = data?.getStringExtra("RESULT_MESSAGE")
+        if (resultMessage != null) {
+            // Utilizar el mensaje recibido
+        }
+    }
+}
+```
