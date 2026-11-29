@@ -408,6 +408,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Pasar datos entre Activities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iniciar-activities-para-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iniciar Activities para resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -918,6 +935,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Pasar datos entre Activities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iniciar-activities-para-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iniciar Activities para resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1051,6 +1085,36 @@
 <span class="w">    </span><span class="c1">// Utilizar el mensaje recibido</span>
 <span class="p">}</span>
 </code></pre></div></p>
+<h3 id="iniciar-activities-para-resultados">Iniciar Activities para resultados</h3>
+<p>Otra forma de intercambiar datos entre Activities es utilizando el método <code>startActivityForResult()</code>, que permite iniciar una Activity y recibir un resultado de vuelta. Esto es útil cuando se necesita obtener información de la Activity de destino antes de continuar con la ejecución de la Activity de origen.</p>
+<p>Veamos un ejemplo de cómo iniciar una Activity para obtener un resultado:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// En la Activity de origen</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">SecondActivity</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+<span class="n">startActivityForResult</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span><span class="w"> </span><span class="n">REQUEST_CODE</span><span class="p">)</span>
+</code></pre></div>
+<p>En este caso es importante que el REQUEST_CODE sea un valor entero único que identifique la solicitud. Cuando la Activity de destino finaliza, se puede devolver un resultado utilizando el método <code>setResult()</code> y luego llamar a <code>finish()</code> para cerrar la Activity.</p>
+<p>Veamos un ejemplo de cómo devolver un resultado desde la Activity de destino:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// En la Activity de destino</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">resultIntent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Intent</span><span class="p">()</span>
+<span class="n">resultIntent</span><span class="p">.</span><span class="na">putExtra</span><span class="p">(</span><span class="s">"RESULT_MESSAGE"</span><span class="p">,</span><span class="w"> </span><span class="s">"Resultado desde la segunda Activity"</span><span class="p">)</span>
+<span class="n">setResult</span><span class="p">(</span><span class="n">Activity</span><span class="p">.</span><span class="na">RESULT_OK</span><span class="p">,</span><span class="w"> </span><span class="n">resultIntent</span><span class="p">)</span>
+<span class="n">finish</span><span class="p">()</span>
+</code></pre></div>
+<p>Como vemos, se crea un nuevo Intent para contener el resultado, se agregan los datos utilizando <code>putExtra()</code>, y luego se llama a <code>setResult()</code> con el código de resultado y el Intent. Finalmente, se llama a <code>finish()</code> para cerrar la Activity y regresar a la Activity de origen.</p>
+<p>El código de resultado puede ser <code>Activity.RESULT_OK</code> para indicar que la operación fue exitosa, o <code>Activity.RESULT_CANCELED</code> para indicar que la operación fue cancelada.</p>
+<p>Para recoger el resultado en la Activity de origen, se debe sobrescribir el método <code>onActivityResult()</code> y verificar el código de solicitud y el código de resultado. Si ambos son correctos, se pueden obtener los datos del Intent de resultado.</p>
+<p>Veamos un ejemplo de cómo recoger el resultado en la Activity de origen:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// En la Activity de origen</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onActivityResult</span><span class="p">(</span><span class="n">requestCode</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">resultCode</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="n">Intent?</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">super</span><span class="p">.</span><span class="na">onActivityResult</span><span class="p">(</span><span class="n">requestCode</span><span class="p">,</span><span class="w"> </span><span class="n">resultCode</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">requestCode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">REQUEST_CODE</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">resultCode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Activity</span><span class="p">.</span><span class="na">RESULT_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">resultMessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="o">?.</span><span class="na">getStringExtra</span><span class="p">(</span><span class="s">"RESULT_MESSAGE"</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">resultMessage</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// Utilizar el mensaje recibido</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
 
 
